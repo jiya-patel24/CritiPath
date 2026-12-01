@@ -49,6 +49,10 @@
             <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
             <span class="nav-label">Network Analysis</span>
           </li>
+          <li class="nav-item" data-view="resilience" role="tab" tabindex="0">
+            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span class="nav-label">Resilience Suite</span>
+          </li>
           <li class="nav-item" data-view="editor" role="tab" tabindex="0">
             <svg class="nav-icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
             <span class="nav-label">Graph Editor</span>
@@ -112,6 +116,7 @@
               <li class="legend-item"><span class="legend-marker blocked"></span> Blocked edge</li>
               <li class="legend-item"><span class="legend-marker crit"></span> Critical</li>
               <li class="legend-item"><span class="legend-marker target"></span> Target</li>
+              <li class="legend-item"><span class="legend-marker rec"></span> Proposed</li>
             </ul>
 
             <!-- Consolidated Graph View Controls -->
@@ -283,7 +288,84 @@
                 <label>Quick Actions</label>
                 <button id="btn-quick-route" class="primary" style="width: 100%;">Find Route</button>
                 <button id="btn-quick-critical" style="width: 100%; margin-top: 6px;">Scan Network Weak Points</button>
+                <button id="btn-quick-resilience" style="width: 100%; margin-top: 6px;">Open Resilience Stress Test</button>
                 <button id="btn-quick-editor" style="width: 100%; margin-top: 6px;">Open Graph Editor</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- View: Resilience Suite Panel (Multi-Incident, Stress Test, Prevention) -->
+          <div id="panel-resilience" class="view-panel-content" style="display: none;">
+            <div class="panel-header">
+              <h2 class="panel-title">Resilience &amp; Prevention</h2>
+              <p class="panel-subtitle">Multi-incident simulation, stress testing &amp; link planning</p>
+            </div>
+            <div class="panel-scroll">
+              <div class="segmented-tabs" role="tablist">
+                <button class="seg-tab active" data-res-tab="multi" role="tab">Multi-Incident</button>
+                <button class="seg-tab" data-res-tab="stress" role="tab">Stress Test</button>
+                <button class="seg-tab" data-res-tab="prevent" role="tab">Prevention</button>
+              </div>
+
+              <!-- Sub-tab 1: Multi-Incident Impact Analysis -->
+              <div id="res-tab-multi" class="res-subtab">
+                <div class="form-section">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <label style="margin:0;">Failed Nodes (Concurrent)</label>
+                    <button id="btn-clear-multi" class="sm" style="height:22px; padding:2px 7px; font-size:11px;">Clear</button>
+                  </div>
+                  <div id="multi-nodes-list" class="checklist-box"></div>
+
+                  <label style="margin-top:4px;">Failed Edges (Concurrent)</label>
+                  <div id="multi-edges-list" class="checklist-box"></div>
+
+                  <div class="form-row">
+                    <div class="form-col">
+                      <label for="multi-route-from">Check Route From</label>
+                      <select id="multi-route-from"></select>
+                    </div>
+                    <div class="form-col">
+                      <label for="multi-route-to">Check Route To</label>
+                      <select id="multi-route-to"></select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="multi-ref-node">Reference Observer (Optional)</label>
+                    <select id="multi-ref-node"></select>
+                  </div>
+
+                  <button id="btn-run-multi" class="primary" style="width: 100%;">Run Multi-Incident Analysis</button>
+                </div>
+                <div id="multi-result-container" style="margin-top: 12px;">
+                  <p class="hint-text">Select one or more failed nodes/edges to simulate concurrent infrastructure failures.</p>
+                </div>
+              </div>
+
+              <!-- Sub-tab 2: Infrastructure Resilience & Stress Testing -->
+              <div id="res-tab-stress" class="res-subtab" style="display: none;">
+                <div class="form-section">
+                  <p class="hint-text">
+                    Computes the <b>CritiPath Resilience Index (CRI)</b> (a project-specific weighted analytical index, 0–100), N-1 average &amp; worst-case survival, N-2 dual-edge bottlenecks, entrance-to-target accessibility, and random vs. targeted degradation curves.
+                  </p>
+                  <button id="btn-run-stress" class="primary" style="width: 100%;">Run Stress Test</button>
+                </div>
+                <div id="stress-result-container" style="margin-top: 12px;">
+                  <p class="hint-text">Click "Run Stress Test" to compute CRI metrics and degradation curves.</p>
+                </div>
+              </div>
+
+              <!-- Sub-tab 3: Proactive Prevention & Redundant Links -->
+              <div id="res-tab-prevent" class="res-subtab" style="display: none;">
+                <div class="form-section">
+                  <p class="hint-text">
+                    Generates analytical topology suggestions for redundant corridors (or blocked links) that reduce bridges and articulation points. Estimated costs are heuristic approximations from existing graph costs and node coordinates; physical construction feasibility is not verified.
+                  </p>
+                  <button id="btn-run-prevent" class="primary" style="width: 100%;">Recommend Redundant Links</button>
+                </div>
+                <div id="prevent-result-container" style="margin-top: 12px;">
+                  <p class="hint-text">Generate analytical suggestions to preview and apply structural upgrades directly to the graph.</p>
+                </div>
               </div>
             </div>
           </div>

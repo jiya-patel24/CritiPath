@@ -132,7 +132,11 @@ class GraphView {
     routePath = [],
     targetIds = [],
     criticalNodes = [],
-    bridgeEdges = []
+    bridgeEdges = [],
+    failedNodes = [],
+    affectedNodes = [],
+    failedEdges = [],
+    recommendedEdges = []
   }) {
     const defs = this.svg.querySelector('defs');
     this.svg.replaceChildren();
@@ -161,11 +165,20 @@ class GraphView {
     }
 
     const bridgeSet = new Set(bridgeEdges.map(b => {
-      const parts = b.split('-').map(Number);
+      const parts = Array.isArray(b) ? b.map(Number) : String(b).split('-').map(Number);
       return keyPair(parts[0], parts[1]);
     }));
 
+    const failedEdgeSet = new Set(failedEdges.map(fe => {
+      const parts = Array.isArray(fe) ? fe.map(Number) : String(fe).split('-').map(Number);
+      return keyPair(parts[0], parts[1]);
+    }));
+
+    const failedNodeSet = new Set(failedNodes.map(Number));
+    const affectedNodeSet = new Set(affectedNodes.map(Number));
+
     const edgeGroup = this.el('g', { class: 'edges-layer' });
+    const recEdgeGroup = this.el('g', { class: 'recommended-edges-layer' });
     const labelGroup = this.el('g', { class: 'edge-labels-layer' });
     const nodeGroup = this.el('g', { class: 'nodes-layer' });
 
@@ -177,7 +190,8 @@ class GraphView {
 
       const isRoute = routeEdgeSet.has(`${e.from}->${e.to}`) || routeEdgeSet.has(`${e.to}->${e.from}`);
       const isBridge = bridgeSet.has(keyPair(e.from, e.to));
-      const isBlocked = !!e.blocked;
+      const isIncidentFailed = failedEdgeSet.has(keyPair(e.from, e.to));
+      const isBlocked = !!e.blocked || isIncidentFailed;
 
       let cls = 'graph-edge';
       if (isRoute) cls += ' on-route';
@@ -235,6 +249,45 @@ class GraphView {
       labelGroup.appendChild(lblG);
     });
 
+    // 1b. Draw Recommended Candidate Links (Preview Overlay)
+    recommendedEdges.forEach(rec => {
+      const u = byId.get(Number(rec.from));
+      const v = byId.get(Number(rec.to));
+      if (!u || !v) return;
+
+      recEdgeGroup.appendChild(this.el('line', {
+        x1: u.x,
+        y1: u.y,
+        x2: v.x,
+        y2: v.y,
+        class: rec.isPrimary ? 'graph-edge is-recommended primary-rec' : 'graph-edge is-recommended'
+      }));
+
+      const midX = (u.x + v.x) / 2;
+      const midY = (u.y + v.y) / 2;
+      const lblG = this.el('g', {
+        class: 'edge-weight-badge',
+        transform: `translate(${midX}, ${midY})`
+      });
+      const recText = `+${rec.cost}`;
+      const rectW = Math.max(28, recText.length * 6.5 + 10);
+      lblG.appendChild(this.el('rect', {
+        x: -rectW / 2,
+        y: -8.5,
+        width: rectW,
+        height: 17,
+        rx: 3.5,
+        class: 'weight-bg-rec'
+      }));
+      lblG.appendChild(this.el('text', {
+        x: 0,
+        y: 3.5,
+        'text-anchor': 'middle',
+        class: 'weight-text-rec'
+      }, recText));
+      labelGroup.appendChild(lblG);
+    });
+
     // 2. Draw Nodes
     nodes.forEach(n => {
       const isSelected = n.id === selectedId;
@@ -243,6 +296,8 @@ class GraphView {
       const isTarget = n.isTarget || targetIds.includes(n.id);
       const isOnRoute = routePath.includes(n.id);
       const isCritical = criticalNodes.includes(n.id);
+      const isFailed = failedNodeSet.has(n.id);
+      const isAffected = !isFailed && affectedNodeSet.has(n.id);
 
       let nodeCls = 'graph-node';
       if (isSelected) nodeCls += ' is-selected';
@@ -250,6 +305,8 @@ class GraphView {
       if (isDest) nodeCls += ' is-dest';
       if (isOnRoute) nodeCls += ' on-route';
       if (isCritical) nodeCls += ' is-critical';
+      if (isFailed) nodeCls += ' is-failed';
+      if (isAffected) nodeCls += ' is-affected';
 
       const g = this.el('g', {
         class: nodeCls,
@@ -338,10 +395,19 @@ class GraphView {
         g.appendChild(badge);
       }
 
+      // 5. Failed node indicator (red X at top left)
+      if (isFailed) {
+        const badge = this.el('g', { class: 'role-badge failed-badge', transform: 'translate(-13, -15)' });
+        badge.appendChild(this.el('circle', { cx: 0, cy: 0, r: 6.5 }));
+        badge.appendChild(this.el('text', { x: 0, y: 3, 'text-anchor': 'middle' }, '✕'));
+        g.appendChild(badge);
+      }
+
       nodeGroup.appendChild(g);
     });
 
     this.svg.appendChild(edgeGroup);
+    this.svg.appendChild(recEdgeGroup);
     this.svg.appendChild(labelGroup);
     this.svg.appendChild(nodeGroup);
   }

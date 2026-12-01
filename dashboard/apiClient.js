@@ -96,4 +96,49 @@ class ApiClient {
       };
     }
   }
+
+  /**
+   * Shared POST helper for Python resilience analytics endpoints.
+   */
+  async postAnalytics(endpoint, payload, graphVersion, env = 'campus') {
+    const requestId = ++this.activeRequestId;
+    try {
+      const res = await fetch(`${this.baseUrl}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload, env, graphVersion })
+      });
+      const data = await res.json();
+      return {
+        requestId,
+        env,
+        graphVersion,
+        isLatest: requestId === this.activeRequestId,
+        httpOk: res.ok,
+        ...data
+      };
+    } catch (err) {
+      return {
+        requestId,
+        env,
+        graphVersion,
+        isLatest: requestId === this.activeRequestId,
+        status: 'ERROR',
+        httpOk: false,
+        message: `Network or server error: ${err.message}`
+      };
+    }
+  }
+
+  analyzeMultiIncident(payload, graphVersion, env = 'campus') {
+    return this.postAnalytics('/api/multi-incident', payload, graphVersion, env);
+  }
+
+  runStressTest(graph, graphVersion, env = 'campus') {
+    return this.postAnalytics('/api/stress-test', { graph }, graphVersion, env);
+  }
+
+  recommendLinks(graph, graphVersion, env = 'campus', topK = 5) {
+    return this.postAnalytics('/api/recommend-links', { graph, topK }, graphVersion, env);
+  }
 }

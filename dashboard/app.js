@@ -10,14 +10,14 @@ const DEFAULT_ENVIRONMENTS = {
     id: 'campus',
     name: 'Campus Demo',
     nodes: [
-      { id: 0, label: 'Main_Gate', x: 100, y: 200, isTarget: false },
-      { id: 1, label: 'Admin', x: 280, y: 210, isTarget: false },
-      { id: 2, label: 'Library', x: 480, y: 210, isTarget: false },
-      { id: 3, label: 'Canteen', x: 520, y: 80, isTarget: true },
-      { id: 4, label: 'Auditorium', x: 350, y: 320, isTarget: false },
-      { id: 5, label: 'Lab_A', x: 700, y: 200, isTarget: true },
-      { id: 6, label: 'Lab_B', x: 600, y: 320, isTarget: false },
-      { id: 7, label: 'Parking', x: 300, y: 80, isTarget: false }
+      { id: 0, label: 'Main_Gate', x: 100, y: 200, isTarget: false, isEntrance: true },
+      { id: 1, label: 'Admin', x: 280, y: 210, isTarget: false, isEntrance: false },
+      { id: 2, label: 'Library', x: 480, y: 210, isTarget: false, isEntrance: false },
+      { id: 3, label: 'Canteen', x: 520, y: 80, isTarget: true, isEntrance: false },
+      { id: 4, label: 'Auditorium', x: 350, y: 320, isTarget: false, isEntrance: false },
+      { id: 5, label: 'Lab_A', x: 700, y: 200, isTarget: true, isEntrance: false },
+      { id: 6, label: 'Lab_B', x: 600, y: 320, isTarget: false, isEntrance: false },
+      { id: 7, label: 'Parking', x: 300, y: 80, isTarget: false, isEntrance: false }
     ],
     edges: [
       { from: 0, to: 7, cost: 50, directed: 0, blocked: false },
@@ -37,16 +37,16 @@ const DEFAULT_ENVIRONMENTS = {
     id: 'hospital',
     name: 'Hospital Demo',
     nodes: [
-      { id: 0, label: 'Main_Entrance', x: 80, y: 190, isTarget: false },
-      { id: 1, label: 'Reception', x: 220, y: 190, isTarget: false },
-      { id: 2, label: 'Waiting_Area', x: 220, y: 80, isTarget: false },
-      { id: 3, label: 'OPD', x: 390, y: 80, isTarget: false },
-      { id: 4, label: 'Emergency_Dept', x: 390, y: 190, isTarget: true },
-      { id: 5, label: 'Pharmacy', x: 220, y: 310, isTarget: true },
-      { id: 6, label: 'Diagnostics', x: 550, y: 80, isTarget: false },
-      { id: 7, label: 'Ward', x: 700, y: 130, isTarget: false },
-      { id: 8, label: 'Lift_Lobby', x: 550, y: 260, isTarget: false },
-      { id: 9, label: 'Cafeteria', x: 390, y: 310, isTarget: false }
+      { id: 0, label: 'Main_Entrance', x: 80, y: 190, isTarget: false, isEntrance: true },
+      { id: 1, label: 'Reception', x: 220, y: 190, isTarget: false, isEntrance: false },
+      { id: 2, label: 'Waiting_Area', x: 220, y: 80, isTarget: false, isEntrance: false },
+      { id: 3, label: 'OPD', x: 390, y: 80, isTarget: false, isEntrance: false },
+      { id: 4, label: 'Emergency_Dept', x: 390, y: 190, isTarget: true, isEntrance: false },
+      { id: 5, label: 'Pharmacy', x: 220, y: 310, isTarget: true, isEntrance: false },
+      { id: 6, label: 'Diagnostics', x: 550, y: 80, isTarget: false, isEntrance: false },
+      { id: 7, label: 'Ward', x: 700, y: 130, isTarget: false, isEntrance: false },
+      { id: 8, label: 'Lift_Lobby', x: 550, y: 260, isTarget: false, isEntrance: false },
+      { id: 9, label: 'Cafeteria', x: 390, y: 310, isTarget: false, isEntrance: false }
     ],
     edges: [
       { from: 0, to: 1, cost: 15, directed: 0, blocked: false },
@@ -67,16 +67,16 @@ const DEFAULT_ENVIRONMENTS = {
     id: 'mall',
     name: 'Mall Demo',
     nodes: [
-      { id: 0, label: 'Main_Entrance', x: 90, y: 120, isTarget: false },
-      { id: 1, label: 'Info_Desk', x: 220, y: 120, isTarget: false },
-      { id: 2, label: 'Central_Atrium', x: 350, y: 180, isTarget: false },
-      { id: 3, label: 'Fashion_Store', x: 480, y: 80, isTarget: false },
-      { id: 4, label: 'Electronics', x: 480, y: 290, isTarget: false },
-      { id: 5, label: 'Supermarket', x: 220, y: 270, isTarget: false },
-      { id: 6, label: 'Food_Court', x: 605, y: 130, isTarget: true },
-      { id: 7, label: 'Cinema', x: 715, y: 200, isTarget: false },
-      { id: 8, label: 'Lift_Lobby', x: 480, y: 185, isTarget: false },
-      { id: 9, label: 'Parking_Entrance', x: 90, y: 270, isTarget: true }
+      { id: 0, label: 'Main_Entrance', x: 90, y: 120, isTarget: false, isEntrance: true },
+      { id: 1, label: 'Info_Desk', x: 220, y: 120, isTarget: false, isEntrance: false },
+      { id: 2, label: 'Central_Atrium', x: 350, y: 180, isTarget: false, isEntrance: false },
+      { id: 3, label: 'Fashion_Store', x: 480, y: 80, isTarget: false, isEntrance: false },
+      { id: 4, label: 'Electronics', x: 480, y: 290, isTarget: false, isEntrance: false },
+      { id: 5, label: 'Supermarket', x: 220, y: 270, isTarget: false, isEntrance: false },
+      { id: 6, label: 'Food_Court', x: 605, y: 130, isTarget: true, isEntrance: false },
+      { id: 7, label: 'Cinema', x: 715, y: 200, isTarget: false, isEntrance: false },
+      { id: 8, label: 'Lift_Lobby', x: 480, y: 185, isTarget: false, isEntrance: false },
+      { id: 9, label: 'Parking_Entrance', x: 90, y: 270, isTarget: true, isEntrance: false }
     ],
     edges: [
       { from: 0, to: 1, cost: 15, directed: 0, blocked: false },
@@ -123,6 +123,9 @@ class CritiPathApp {
     this.destId = null;
 
     this.activeResult = null; // { command, parsed, graphVersion, envKey, isStale, execMs }
+    this.currentResTab = 'multi';
+    this.stressHighlight = null; // { nodes: [], edges: [] }
+    this.previewRec = null; // { from, to, cost }
     this.engineConnected = false;
 
     this.init();
@@ -197,6 +200,13 @@ class CritiPathApp {
       if (raw) {
         const parsed = JSON.parse(raw);
         editor.deserializeState(parsed);
+        const def = DEFAULT_ENVIRONMENTS[envKey];
+        if (editor.nodes.every(n => n.isEntrance === undefined)) {
+          editor.nodes.forEach(n => {
+            const defNode = def && def.nodes.find(dn => dn.id === n.id && dn.label === n.label);
+            n.isEntrance = defNode ? !!defNode.isEntrance : (n.id === 0);
+          });
+        }
         loaded = true;
       }
     } catch (err) {
@@ -235,6 +245,8 @@ class CritiPathApp {
     // Clear transient selections & stale results to protect view integrity
     this.selectedId = null;
     this.activeResult = null;
+    this.stressHighlight = null;
+    this.previewRec = null;
 
     // Reset analysis result panels
     const routeContainer = this.$('route-result-container');
@@ -244,6 +256,18 @@ class CritiPathApp {
     const netContainer = this.$('network-result-container');
     if (netContainer) {
       netContainer.innerHTML = '<p class="hint-text">Choose an analysis to run on the network.</p>';
+    }
+    const multiContainer = this.$('multi-result-container');
+    if (multiContainer) {
+      multiContainer.innerHTML = '<p class="hint-text">Select one or more failed nodes/edges to simulate concurrent infrastructure failures.</p>';
+    }
+    const stressContainer = this.$('stress-result-container');
+    if (stressContainer) {
+      stressContainer.innerHTML = '<p class="hint-text">Click "Run Stress Test" to compute resilience metrics and degradation curves.</p>';
+    }
+    const preventContainer = this.$('prevent-result-container');
+    if (preventContainer) {
+      preventContainer.innerHTML = '<p class="hint-text">Generate recommendations to preview and apply structural upgrades directly to the graph.</p>';
     }
 
     // Set intelligent default start & dest for the newly active environment
@@ -389,9 +413,37 @@ class CritiPathApp {
       this.runCriticalScan();
     });
 
+    this.$('btn-quick-resilience').addEventListener('click', () => {
+      this.switchView('resilience');
+      this.switchResilienceTab('stress');
+      this.runStressTest();
+    });
+
     this.$('btn-quick-editor').addEventListener('click', () => {
       this.switchView('editor');
     });
+
+    // 8b. Resilience Suite Controls
+    document.querySelectorAll('.seg-tab[data-res-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.switchResilienceTab(btn.dataset.resTab);
+      });
+    });
+
+    this.$('btn-clear-multi').addEventListener('click', () => {
+      document.querySelectorAll('#multi-nodes-list input[type="checkbox"], #multi-edges-list input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+      });
+      if (this.activeResult && this.activeResult.command === 'MULTI_INCIDENT') {
+        this.activeResult = null;
+        this.$('multi-result-container').innerHTML = '<p class="hint-text">Selections cleared. Choose failed nodes or edges to analyze.</p>';
+        this.renderGraph();
+      }
+    });
+
+    this.$('btn-run-multi').addEventListener('click', () => this.runMultiIncident());
+    this.$('btn-run-stress').addEventListener('click', () => this.runStressTest());
+    this.$('btn-run-prevent').addEventListener('click', () => this.runLinkRecommendations());
 
     // 9. Graph Editor Form Handlers
     this.$('form-add-node').addEventListener('submit', (e) => {
@@ -492,6 +544,7 @@ class CritiPathApp {
       overview: 'System Overview',
       route: 'Route Analysis',
       network: 'Network Analysis',
+      resilience: 'Resilience & Prevention',
       editor: 'Graph Editor',
       engine: 'Engine Connection'
     };
@@ -508,9 +561,10 @@ class CritiPathApp {
     this.$('full-view-engine').classList.toggle('active', isFullEngine);
 
     if (!isFullEditor && !isFullEngine) {
-      this.$('panel-route').style.display = viewName === 'route' ? 'block' : 'none';
-      this.$('panel-network').style.display = viewName === 'network' ? 'block' : 'none';
-      this.$('panel-overview').style.display = viewName === 'overview' ? 'block' : 'none';
+      this.$('panel-route').style.display = viewName === 'route' ? 'flex' : 'none';
+      this.$('panel-network').style.display = viewName === 'network' ? 'flex' : 'none';
+      this.$('panel-resilience').style.display = viewName === 'resilience' ? 'flex' : 'none';
+      this.$('panel-overview').style.display = viewName === 'overview' ? 'flex' : 'none';
     }
 
     if (viewName === 'engine') {
@@ -567,26 +621,27 @@ class CritiPathApp {
   }
 
   invalidateResults() {
+    this.stressHighlight = null;
+    this.previewRec = null;
     if (this.activeResult) {
       this.activeResult.isStale = true;
 
-      const routeContainer = this.$('route-result-container');
-      if (routeContainer && routeContainer.querySelector('.result-box')) {
-        routeContainer.innerHTML = `
-          <div class="result-box">
-            <div class="result-header"><span class="badge stale">Outdated Result</span></div>
-            <p class="hint-text">The graph was modified after this route was computed. Click "Find Route" to calculate on the updated graph.</p>
-          </div>`;
-      }
+      const markStale = (id, msg) => {
+        const el = this.$(id);
+        if (el && el.querySelector('.result-box')) {
+          el.innerHTML = `
+            <div class="result-box">
+              <div class="result-header"><span class="badge stale">Outdated Result</span></div>
+              <p class="hint-text">${msg}</p>
+            </div>`;
+        }
+      };
 
-      const netContainer = this.$('network-result-container');
-      if (netContainer && netContainer.querySelector('.result-box')) {
-        netContainer.innerHTML = `
-          <div class="result-box">
-            <div class="result-header"><span class="badge stale">Outdated Result</span></div>
-            <p class="hint-text">The graph was modified after this analysis was computed. Run the operation again to see updated results.</p>
-          </div>`;
-      }
+      markStale('route-result-container', 'The graph was modified after this route was computed. Click "Find Route" to calculate on the updated graph.');
+      markStale('network-result-container', 'The graph was modified after this analysis was computed. Run the operation again to see updated results.');
+      markStale('multi-result-container', 'The graph was modified. Re-run Multi-Incident Analysis for updated impact metrics.');
+      markStale('stress-result-container', 'The graph was modified. Re-run Stress Test to recompute resilience scores.');
+      markStale('prevent-result-container', 'The graph was modified. Re-run Link Recommendations on the updated topology.');
 
       this.renderGraph();
     }
@@ -656,6 +711,59 @@ class CritiPathApp {
     this.$('edge-to').innerHTML = nodeOptions;
     if (nodes.length >= 2) {
       this.$('edge-to').selectedIndex = 1;
+    }
+
+    // Resilience Suite Multi-Incident checklists & selects
+    const multiNodesEl = this.$('multi-nodes-list');
+    if (multiNodesEl) {
+      const checkedNodes = new Set(
+        Array.from(multiNodesEl.querySelectorAll('input:checked')).map(cb => Number(cb.value))
+      );
+      multiNodesEl.innerHTML = nodes.length
+        ? nodes.map(n => `
+            <label class="check-item">
+              <input type="checkbox" value="${n.id}" ${checkedNodes.has(n.id) ? 'checked' : ''}>
+              <span class="mono"><b>${n.id}</b></span>
+              <span>${n.label.replace(/_/g, ' ')}</span>
+            </label>`).join('')
+        : '<p class="hint-text" style="padding:4px;">No nodes in graph.</p>';
+    }
+
+    const multiEdgesEl = this.$('multi-edges-list');
+    if (multiEdgesEl) {
+      const checkedEdges = new Set(
+        Array.from(multiEdgesEl.querySelectorAll('input:checked')).map(cb => cb.value)
+      );
+      const activeEdges = this.editor.edges.filter(e => !e.blocked);
+      multiEdgesEl.innerHTML = activeEdges.length
+        ? activeEdges.map(e => {
+            const val = `${e.from}-${e.to}`;
+            const u = this.editor.getNode(e.from);
+            const v = this.editor.getNode(e.to);
+            const uLbl = u ? u.label.replace(/_/g, ' ') : e.from;
+            const vLbl = v ? v.label.replace(/_/g, ' ') : e.to;
+            return `
+              <label class="check-item">
+                <input type="checkbox" value="${val}" ${checkedEdges.has(val) ? 'checked' : ''}>
+                <span class="mono"><b>${e.from}–${e.to}</b></span>
+                <span>${uLbl} ↔ ${vLbl} (${e.cost})</span>
+              </label>`;
+          }).join('')
+        : '<p class="hint-text" style="padding:4px;">No active edges.</p>';
+    }
+
+    const noneOpt = '<option value="">None</option>';
+    const multiFrom = this.$('multi-route-from');
+    const multiTo = this.$('multi-route-to');
+    const multiRef = this.$('multi-ref-node');
+    if (multiFrom && multiTo && multiRef) {
+      multiFrom.innerHTML = noneOpt + nodeOptions;
+      multiTo.innerHTML = noneOpt + nodeOptions;
+      multiRef.innerHTML = noneOpt + nodeOptions;
+      if (nodes.length >= 2) {
+        multiFrom.value = this.startId !== null ? String(this.startId) : String(nodes[0].id);
+        multiTo.value = this.destId !== null ? String(this.destId) : String(nodes[1].id);
+      }
     }
 
     this.$('new-node-id').value = this.editor.nextId();
@@ -740,6 +848,10 @@ class CritiPathApp {
     let criticalNodes = [];
     let bridgeEdges = [];
     let targetIds = [];
+    let failedNodes = [];
+    let affectedNodes = [];
+    let failedEdges = [];
+    let recommendedEdges = [];
 
     if (isCurrent && r.parsed) {
       if (r.command === 'ROUTE' || r.command === 'STEPS') {
@@ -753,6 +865,27 @@ class CritiPathApp {
       } else if (r.command === 'CRITICAL') {
         criticalNodes = r.parsed.criticalNodes || [];
         bridgeEdges = r.parsed.bridges || [];
+      } else if (r.command === 'MULTI_INCIDENT') {
+        failedNodes = r.parsed.failedNodes || [];
+        failedEdges = r.parsed.failedEdges || [];
+        affectedNodes = r.parsed.impact ? (r.parsed.impact.affectedNodes || []) : [];
+        if (r.parsed.routeImpact && r.parsed.routeImpact.afterPath) {
+          routePath = r.parsed.routeImpact.afterPath;
+        }
+      } else if (r.command === 'STRESS_TEST') {
+        criticalNodes = r.parsed.articulationPoints || [];
+        bridgeEdges = r.parsed.bridges || [];
+        if (this.stressHighlight) {
+          failedNodes = this.stressHighlight.nodes || [];
+          failedEdges = this.stressHighlight.edges || [];
+        }
+      } else if (r.command === 'RECOMMEND_LINKS') {
+        if (this.previewRec) {
+          recommendedEdges = [{ ...this.previewRec, isPrimary: true }];
+        } else if (r.parsed.recommendations && r.parsed.recommendations.length > 0) {
+          const top = r.parsed.recommendations[0];
+          recommendedEdges = [{ from: top.from, to: top.to, cost: top.estimatedCost, isPrimary: true }];
+        }
       }
     }
 
@@ -765,7 +898,11 @@ class CritiPathApp {
       routePath,
       targetIds,
       criticalNodes,
-      bridgeEdges
+      bridgeEdges,
+      failedNodes,
+      affectedNodes,
+      failedEdges,
+      recommendedEdges
     });
   }
 
@@ -1168,6 +1305,455 @@ class CritiPathApp {
 
     const secStr = (res.executionMs / 1000).toFixed(2);
     this.$('stat-last-op').textContent = `Isolate · ${secStr} s (engine time)`;
+  }
+
+  // ---- Resilience Suite & Prevention (Python Analytics) ----
+
+  switchResilienceTab(tab) {
+    this.currentResTab = tab;
+    document.querySelectorAll('.seg-tab[data-res-tab]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.resTab === tab);
+    });
+    ['multi', 'stress', 'prevent'].forEach(t => {
+      const el = this.$(`res-tab-${t}`);
+      if (el) el.style.display = t === tab ? 'block' : 'none';
+    });
+    this.renderGraph();
+  }
+
+  _nodeName(id) {
+    const n = this.editor.getNode(id);
+    return n ? `${id} (${n.label.replace(/_/g, ' ')})` : `Node ${id}`;
+  }
+
+  async runMultiIncident() {
+    const failedNodes = Array.from(document.querySelectorAll('#multi-nodes-list input:checked'))
+      .map(cb => Number(cb.value));
+    const failedEdges = Array.from(document.querySelectorAll('#multi-edges-list input:checked'))
+      .map(cb => cb.value.split('-').map(Number));
+
+    const container = this.$('multi-result-container');
+    if (failedNodes.length === 0 && failedEdges.length === 0) {
+      container.innerHTML = '<div class="result-box error"><p>Select at least one node or edge to simulate a concurrent incident.</p></div>';
+      return;
+    }
+
+    const rfVal = this.$('multi-route-from').value;
+    const rtVal = this.$('multi-route-to').value;
+    const refVal = this.$('multi-ref-node').value;
+    const checkRoute = rfVal !== '' && rtVal !== '';
+
+    if ((rfVal !== '') !== (rtVal !== '')) {
+      container.innerHTML = '<div class="result-box error"><p>Select both Route From and Route To, or set both to None.</p></div>';
+      return;
+    }
+    if (checkRoute && rfVal === rtVal) {
+      container.innerHTML = '<div class="result-box error"><p>Route From and Route To must be different nodes.</p></div>';
+      return;
+    }
+
+    const btn = this.$('btn-run-multi');
+    btn.disabled = true;
+    btn.textContent = 'Analyzing Impact...';
+
+    const reqEnv = this.currentEnv;
+    const reqVersion = this.editor.version;
+
+    const res = await this.api.analyzeMultiIncident({
+      graph: { nodes: this.editor.nodes, edges: this.editor.edges },
+      failedNodes,
+      failedEdges,
+      routeFrom: checkRoute ? Number(rfVal) : null,
+      routeTo: checkRoute ? Number(rtVal) : null,
+      referenceNode: refVal !== '' ? Number(refVal) : null
+    }, reqVersion, reqEnv);
+
+    btn.disabled = false;
+    btn.textContent = 'Run Multi-Incident Analysis';
+
+    if (!res.isLatest || this.currentEnv !== reqEnv || this.editor.version !== reqVersion) {
+      return;
+    }
+
+    if (!res.httpOk || res.status !== 'OK' || !res.result) {
+      container.innerHTML = `<div class="result-box error"><p>${res.message || 'Multi-incident analysis failed.'}</p></div>`;
+      return;
+    }
+
+    const r = res.result;
+    this.stressHighlight = null;
+    this.previewRec = null;
+    this.activeResult = {
+      command: 'MULTI_INCIDENT',
+      parsed: r,
+      graphVersion: reqVersion,
+      envKey: reqEnv,
+      isStale: false,
+      execMs: res.executionMs
+    };
+
+    const sevClass = `sev-${(r.severity || 'low').toLowerCase()}`;
+    const baseCost = r.baseline.avgCost !== null ? r.baseline.avgCost : '—';
+    const postCost = r.postIncident.avgCost !== null ? r.postIncident.avgCost : '—';
+
+    let routeHtml = '';
+    if (r.routeImpact) {
+      const ri = r.routeImpact;
+      const beforeTxt = ri.beforePath.length ? `${ri.beforePath.join(' → ')} (${ri.beforeCost})` : 'None';
+      let afterTxt = 'Disconnected';
+      if (ri.endpointFailed) {
+        afterTxt = 'Start or destination failed';
+      } else if (ri.afterPath.length) {
+        const deltaStr = ri.costDelta !== null && ri.costDelta !== 0 ? ` (+${ri.costDelta} / +${ri.costDeltaPct}%)` : ' (no detour)';
+        afterTxt = `${ri.afterPath.join(' → ')} (${ri.afterCost})${deltaStr}`;
+      }
+      routeHtml = `
+        <div style="border-top:1px solid var(--border-subtle); padding-top:8px; font-size:12px;">
+          <div style="font-weight:600; margin-bottom:4px;">Route Check (${ri.from} → ${ri.to})</div>
+          <div><b>Before:</b> <span class="mono">${beforeTxt}</span></div>
+          <div style="margin-top:3px; color:${ri.afterPath.length ? 'var(--primary)' : 'var(--error)'};">
+            <b>After:</b> <span class="mono">${afterTxt}</span>
+          </div>
+        </div>`;
+    }
+
+    let isoHtml = '';
+    if (r.isolation) {
+      const iso = r.isolation;
+      isoHtml = `
+        <div style="border-top:1px solid var(--border-subtle); padding-top:8px; font-size:12px;">
+          <div style="font-weight:600; margin-bottom:3px;">Observer Isolation (Ref: ${this._nodeName(iso.referenceNode)})</div>
+          <div>${iso.referenceFailed
+            ? `Observer node itself failed (${iso.lostCount} surviving nodes cut off).`
+            : `<b>${iso.lostCount}</b> surviving node(s) lost connectivity: ${iso.lostNodes.length ? iso.lostNodes.join(', ') : 'None'}`
+          }</div>
+        </div>`;
+    }
+
+    const unreachList = r.impact.unreachableTargets || [];
+    const unreachTxt = unreachList.length
+      ? unreachList.map(id => this._nodeName(id)).join(', ')
+      : 'None';
+    const entList = (r.entrances || []).map(id => this._nodeName(id)).join(', ') || 'None';
+    const entNote = r.entranceFallbackUsed ? ' (fallback: Node 0)' : '';
+    const hasTargets = (r.originalTargets || []).length > 0;
+    const baseTargetTxt = hasTargets ? `${r.baseline.targetCoveragePct}%` : 'N/A';
+    const postTargetTxt = hasTargets ? `${r.postIncident.targetCoveragePct}%` : 'N/A';
+
+    container.innerHTML = `
+      <div class="result-box">
+        <div class="result-header">
+          <span class="badge py">Python Analytics</span>
+          <span class="badge ${sevClass}">${r.severity} IMPACT</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Metric</th><th>Baseline</th><th>Post-Incident</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Connectivity</td><td class="mono">${r.baseline.connectivityPct}%</td><td class="mono">${r.postIncident.connectivityPct}%</td></tr>
+            <tr><td>Destination Access</td><td class="mono">${baseTargetTxt}</td><td class="mono">${postTargetTxt}</td></tr>
+            <tr><td>Components</td><td class="mono">${r.baseline.components}</td><td class="mono">${r.postIncident.components}</td></tr>
+            <tr><td>Avg Path Cost</td><td class="mono">${baseCost}</td><td class="mono">${postCost}</td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:12px; color:var(--text-muted);">
+          <div><b>Designated Entrances:</b> ${entList}${entNote}</div>
+          <div style="margin-top:3px;"><b>Pair Connectivity Loss:</b> <span class="mono" style="color:var(--text-main);">${r.impact.pairLossCount} pairs (${r.impact.pairLossPct}%)</span></div>
+          <div style="margin-top:3px; color:${unreachList.length ? 'var(--error)' : 'var(--text-muted)'};"><b>Unreachable Destinations:</b> ${unreachTxt}</div>
+        </div>
+        ${routeHtml}
+        ${isoHtml}
+      </div>`;
+
+    this.$('stat-last-op').textContent = `Multi-Incident · ${res.executionMs} ms`;
+    this.renderGraph();
+  }
+
+  async runStressTest() {
+    const btn = this.$('btn-run-stress');
+    const container = this.$('stress-result-container');
+    btn.disabled = true;
+    btn.textContent = 'Running Stress Sweep...';
+
+    const reqEnv = this.currentEnv;
+    const reqVersion = this.editor.version;
+
+    const res = await this.api.runStressTest(
+      { nodes: this.editor.nodes, edges: this.editor.edges },
+      reqVersion,
+      reqEnv
+    );
+
+    btn.disabled = false;
+    btn.textContent = 'Run Stress Test';
+
+    if (!res.isLatest || this.currentEnv !== reqEnv || this.editor.version !== reqVersion) {
+      return;
+    }
+
+    if (!res.httpOk || res.status !== 'OK' || !res.result) {
+      container.innerHTML = `<div class="result-box error"><p>${res.message || 'Stress test failed.'}</p></div>`;
+      return;
+    }
+
+    const r = res.result;
+    this.stressHighlight = null;
+    this.previewRec = null;
+    this.activeResult = {
+      command: 'STRESS_TEST',
+      parsed: r,
+      graphVersion: reqVersion,
+      envKey: reqEnv,
+      isStale: false,
+      execMs: res.executionMs
+    };
+
+    const gradeMap = {
+      RESILIENT: 'sev-low',
+      MODERATE: 'sev-moderate',
+      VULNERABLE: 'sev-high',
+      CRITICAL: 'sev-critical'
+    };
+    const gradeCls = gradeMap[r.grade] || 'sev-moderate';
+
+    const curveSvg = this.renderDegradationCurveSvg(r.degradationCurve || []);
+
+    const topNodesRows = (r.topVulnerableNodes || []).slice(0, 4).map(nd => `
+      <tr class="clickable-row" onclick="app.highlightStressTarget('node', ${nd.id})">
+        <td><b>${nd.id}</b> · ${nd.label.replace(/_/g, ' ')} ${nd.isArticulation ? '(Cut)' : ''}</td>
+        <td class="mono">-${nd.connectivityDropPct}%</td>
+        <td class="mono">${nd.components} comp</td>
+      </tr>`).join('');
+
+    const n2Rows = (r.hiddenN2Pairs || []).slice(0, 4).map(p => `
+      <tr class="clickable-row" onclick="app.highlightStressTarget('n2', [${p.edgeA[0]},${p.edgeA[1]},${p.edgeB[0]},${p.edgeB[1]}])">
+        <td class="mono">${p.edgeA[0]}–${p.edgeA[1]} + ${p.edgeB[0]}–${p.edgeB[1]}</td>
+        <td class="mono">-${p.connectivityDropPct}%</td>
+        <td class="mono">${p.components} comp</td>
+      </tr>`).join('');
+
+    container.innerHTML = `
+      <div class="result-box">
+        <div class="result-header">
+          <span class="badge py">CRI · Python</span>
+          <span class="badge ${gradeCls}">${r.grade} · ${r.resilienceScore}/100</span>
+        </div>
+
+        <table class="stats-table">
+          <tr><td>Baseline Connectivity</td><td class="mono">${r.metrics.baselineConnectivityPct}%</td></tr>
+          <tr><td>Entrance-to-Target Access</td><td class="mono">${r.metrics.targetCoveragePct}%</td></tr>
+          <tr><td>N-1 Node Survival (Avg / Worst)</td><td class="mono">${r.metrics.avgN1NodeSurvivalPct}% / ${r.metrics.worstN1NodeSurvivalPct}%</td></tr>
+          <tr><td>N-1 Edge Survival (Avg / Worst)</td><td class="mono">${r.metrics.avgN1EdgeSurvivalPct}% / ${r.metrics.worstN1EdgeSurvivalPct}%</td></tr>
+          <tr><td>Structural Redundancy</td><td class="mono">${r.metrics.structuralRedundancyPct}%</td></tr>
+          <tr><td>SPOFs (Nodes / Bridges)</td><td class="mono">${r.metrics.articulationCount} / ${r.metrics.bridgeCount}</td></tr>
+          <tr><td>Hidden N-2 Bottlenecks</td><td class="mono">${r.metrics.hiddenN2Vulnerabilities}</td></tr>
+        </table>
+
+        <p class="hint-text" style="font-size:11px;">
+          <b>CritiPath Resilience Index (CRI):</b> Project-specific weighted analytical index (0–100): 25% baseline health, 30% N-1 node survival (15% avg + 15% worst), 30% N-1 edge survival (15% avg + 15% worst), 15% structural redundancy.
+        </p>
+
+        <div class="curve-box">
+          <div style="font-size:11.5px; font-weight:600; margin-bottom:4px;">Connectivity Survival Curve</div>
+          ${curveSvg}
+          <div class="curve-legend">
+            <span><span style="display:inline-block;width:12px;height:2px;background:var(--primary);vertical-align:middle;margin-right:4px;"></span>Random Failure</span>
+            <span><span style="display:inline-block;width:12px;height:0;border-top:2px dashed var(--warning);vertical-align:middle;margin-right:4px;"></span>Targeted Attack</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:11.5px; font-weight:600; margin-bottom:4px;">Highest-Impact Nodes (click to inspect)</div>
+          <table class="data-table">
+            <thead><tr><th>Node</th><th>Conn Loss</th><th>Result</th></tr></thead>
+            <tbody>${topNodesRows || '<tr><td colspan="3">No nodes</td></tr>'}</tbody>
+          </table>
+        </div>
+
+        <div>
+          <div style="font-size:11.5px; font-weight:600; margin-bottom:4px;">Hidden N-2 Edge Pairs (non-bridges)</div>
+          <table class="data-table">
+            <thead><tr><th>Edge Pair</th><th>Conn Loss</th><th>Result</th></tr></thead>
+            <tbody>${n2Rows || '<tr><td colspan="3" class="hint-text">None detected (strong N-2 redundancy)</td></tr>'}</tbody>
+          </table>
+        </div>
+      </div>`;
+
+    this.$('stat-last-op').textContent = `Stress Test · ${res.executionMs} ms`;
+    this.renderGraph();
+  }
+
+  highlightStressTarget(kind, target) {
+    if (kind === 'node') {
+      this.stressHighlight = { nodes: [Number(target)], edges: [] };
+    } else if (kind === 'n2' && Array.isArray(target) && target.length === 4) {
+      this.stressHighlight = { nodes: [], edges: [[target[0], target[1]], [target[2], target[3]]] };
+    }
+    this.renderGraph();
+  }
+
+  renderDegradationCurveSvg(curve) {
+    if (!curve.length) return '';
+    const w = 290, h = 115;
+    const padL = 28, padR = 10, padT = 10, padB = 20;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+
+    const xFor = pct => padL + (pct / 50) * plotW;
+    const yFor = val => padT + ((100 - val) / 100) * plotH;
+
+    const randPts = curve.map(d => `${xFor(d.lossPct).toFixed(1)},${yFor(d.randomConnectivityPct).toFixed(1)}`).join(' ');
+    const targPts = curve.map(d => `${xFor(d.lossPct).toFixed(1)},${yFor(d.targetedConnectivityPct).toFixed(1)}`).join(' ');
+
+    const yTicks = [0, 50, 100].map(v => {
+      const y = yFor(v).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#E6EAE4" stroke-width="1"/>
+              <text x="${padL - 4}" y="${Number(y) + 3}" text-anchor="end" font-size="9" fill="#626B63">${v}%</text>`;
+    }).join('');
+
+    const xTicks = [0, 20, 40, 50].map(p => {
+      const x = xFor(p).toFixed(1);
+      return `<text x="${x}" y="${h - 4}" text-anchor="middle" font-size="9" fill="#626B63">${p}%</text>`;
+    }).join('');
+
+    const dots = curve.map(d => `
+      <circle cx="${xFor(d.lossPct).toFixed(1)}" cy="${yFor(d.randomConnectivityPct).toFixed(1)}" r="2.5" fill="#38745B"/>
+      <circle cx="${xFor(d.lossPct).toFixed(1)}" cy="${yFor(d.targetedConnectivityPct).toFixed(1)}" r="2.5" fill="#946519"/>
+    `).join('');
+
+    return `
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="115" style="display:block;">
+        ${yTicks}
+        ${xTicks}
+        <polyline fill="none" stroke="#38745B" stroke-width="2" points="${randPts}"/>
+        <polyline fill="none" stroke="#946519" stroke-width="2" stroke-dasharray="4 3" points="${targPts}"/>
+        ${dots}
+      </svg>`;
+  }
+
+  async runLinkRecommendations() {
+    const btn = this.$('btn-run-prevent');
+    const container = this.$('prevent-result-container');
+    btn.disabled = true;
+    btn.textContent = 'Evaluating Candidate Links...';
+
+    const reqEnv = this.currentEnv;
+    const reqVersion = this.editor.version;
+
+    const res = await this.api.recommendLinks(
+      { nodes: this.editor.nodes, edges: this.editor.edges },
+      reqVersion,
+      reqEnv,
+      5
+    );
+
+    btn.disabled = false;
+    btn.textContent = 'Recommend Redundant Links';
+
+    if (!res.isLatest || this.currentEnv !== reqEnv || this.editor.version !== reqVersion) {
+      return;
+    }
+
+    if (!res.httpOk || res.status !== 'OK' || !res.result) {
+      container.innerHTML = `<div class="result-box error"><p>${res.message || 'Recommendation failed.'}</p></div>`;
+      return;
+    }
+
+    const r = res.result;
+    const recs = r.recommendations || [];
+    this.stressHighlight = null;
+    this.previewRec = recs.length ? { from: recs[0].from, to: recs[0].to, cost: recs[0].estimatedCost } : null;
+
+    this.activeResult = {
+      command: 'RECOMMEND_LINKS',
+      parsed: r,
+      graphVersion: reqVersion,
+      envKey: reqEnv,
+      isStale: false,
+      execMs: res.executionMs
+    };
+
+    if (recs.length === 0) {
+      container.innerHTML = `
+        <div class="result-box">
+          <div class="result-header"><span class="badge py">Analytical Suggestions</span></div>
+          <p class="hint-text">${r.message || `No additional link improves CRI further (CRI: ${r.baseline.score}/100, bridges: ${r.baseline.bridges}).`}</p>
+        </div>`;
+      this.renderGraph();
+      return;
+    }
+
+    const recCards = recs.map((rec, idx) => {
+      const isUnblock = rec.actionType === 'UNBLOCK_EXISTING';
+      const activeCls = idx === 0 ? ' active-preview' : '';
+      return `
+        <div class="rec-item${activeCls}" data-rec-idx="${idx}">
+          <div class="rec-head">
+            <span>${rec.from} · ${rec.fromLabel.replace(/_/g, ' ')} ↔ ${rec.to} · ${rec.toLabel.replace(/_/g, ' ')}</span>
+            <span class="badge sev-low">+${rec.scoreGain} CRI</span>
+          </div>
+          <div class="rec-meta">
+            <span>Type: <b>${isUnblock ? 'Unblock Existing' : 'Suggested Link'}</b></span>
+            <span>Est. Cost: <b class="mono">${rec.estimatedCost}</b></span>
+            <span>CRI: <b class="mono">${rec.scoreBefore}→${rec.scoreAfter}</b></span>
+            <span>Bridges: <b class="mono">${rec.bridgesBefore}→${rec.bridgesAfter}</b></span>
+            <span>Cuts: <b class="mono">${rec.articulationsBefore}→${rec.articulationsAfter}</b></span>
+          </div>
+          <div class="hint-text">${rec.rationale}</div>
+          <div class="rec-actions">
+            <button class="sm" onclick="app.previewRecommendation(${idx})">Preview</button>
+            <button class="sm primary" onclick="app.applyRecommendation(${idx})">${isUnblock ? 'Unblock Existing Link' : 'Add Link to Graph'}</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    container.innerHTML = `
+      <div class="result-box">
+        <div class="result-header">
+          <span class="badge py">Analytical Suggestions</span>
+          <span class="mono" style="font-size:11px; color:var(--text-muted);">Base CRI: ${r.baseline.score}/100 · ${r.candidatesEvaluated} tested</span>
+        </div>
+        ${recCards}
+        <p class="hint-text" style="font-size:11px;">${r.costHeuristicNote || ''}</p>
+      </div>`;
+
+    this.$('stat-last-op').textContent = `Prevention · ${res.executionMs} ms`;
+    this.renderGraph();
+  }
+
+  previewRecommendation(idx) {
+    if (!this.activeResult || this.activeResult.command !== 'RECOMMEND_LINKS') return;
+    const rec = (this.activeResult.parsed.recommendations || [])[idx];
+    if (!rec) return;
+    this.previewRec = { from: rec.from, to: rec.to, cost: rec.estimatedCost };
+    document.querySelectorAll('#prevent-result-container .rec-item').forEach(el => {
+      el.classList.toggle('active-preview', Number(el.dataset.recIdx) === idx);
+    });
+    this.renderGraph();
+  }
+
+  applyRecommendation(idx) {
+    if (!this.activeResult || this.activeResult.command !== 'RECOMMEND_LINKS') return;
+    const rec = (this.activeResult.parsed.recommendations || [])[idx];
+    if (!rec) return;
+
+    if (rec.actionType === 'UNBLOCK_EXISTING') {
+      const e = this.editor.findEdge(rec.from, rec.to);
+      if (e && e.blocked) {
+        this.editor.toggleBlocked(rec.from, rec.to);
+      }
+    } else {
+      const err = this.editor.addEdge(rec.from, rec.to, rec.estimatedCost, false);
+      if (err) {
+        alert(err);
+        return;
+      }
+    }
+
+    this.invalidateResults();
+    this.refreshAll();
+    this.runLinkRecommendations();
   }
 
   // ---- Isolated Diagnostic Engine Test ----
